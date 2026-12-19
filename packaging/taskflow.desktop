@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=TaskFlow
+Comment=Multi-user task and project manager
+Exec=taskflow
+Icon=taskflow
+Terminal=false
+Categories=Office;ProjectManagement;

@@ -1,0 +1,54 @@
+name: Release
+
+# Tag-driven release. The pipeline itself is shared, in
+# TechCraft-Solutions/forge-ci: app-release.yml builds every platform and
+# attaches the artifacts to one GitHub Release.
+#
+#   git tag v0.1.0 && git push origin v0.1.0
+#
+# A manual run (workflow_dispatch) rebuilds and republishes an existing tag.
+# The engine commits to build against are pinned in ci/pinned-refs.env; the
+# shared workflow reads that file from this checkout.
+#
+# content_mode: hub ships content-free packages: the program pulls its whole
+# tree (and the shared forge catalogue) from the Forge hub at first run, so
+# this repository carries no schemas_db.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to (re)build and publish
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.10
+    with:
+      app_name: TaskFlow
+      app_slug: taskflow
+      bundle_id: com.tcs.taskflow
+      app_description: Multi-user task and project manager
+      platforms: linux,windows,macos,android
+      content_mode: hub
+      tag: ${{ inputs.tag || '' }}
+    secrets:
+      FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
+      FORGE_HUB_URI: ${{ secrets.FORGE_HUB_URI }}
+      FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
+      ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      # Optional Discord announcement; unset secrets skip it.
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
