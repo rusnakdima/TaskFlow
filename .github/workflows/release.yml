@@ -33,7 +33,7 @@ concurrency:
 jobs:
   release:
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.14
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.15
     with:
       app_name: TaskFlow
       app_slug: taskflow
