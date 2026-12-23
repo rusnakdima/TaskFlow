@@ -43,7 +43,7 @@ jobs:
       app_slug: taskflow
       bundle_id: com.tcs.taskflow
       app_description: Multi-user task and project manager
-      platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
+      platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
       tag: ${{ inputs.tag || '' }}
     secrets:
