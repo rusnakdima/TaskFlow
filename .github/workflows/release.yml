@@ -22,6 +22,10 @@ on:
       tag:
         description: Existing tag to (re)build and publish
         required: true
+      platforms:
+        description: "Comma list to build (linux,windows,macos,android); empty = all"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -39,7 +43,7 @@ jobs:
       app_slug: taskflow
       bundle_id: com.tcs.taskflow
       app_description: Multi-user task and project manager
-      platforms: linux,windows,macos,android
+      platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
       content_mode: hub
       tag: ${{ inputs.tag || '' }}
     secrets:
